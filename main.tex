@@ -2,6 +2,7 @@
 \usepackage[a4paper, margin=2.54cm]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage[htt]{hyphenat}
 \usepackage[spanish,es-tabla,es-noquoting]{babel}
 \usepackage{lmodern}
 \usepackage{microtype}
@@ -365,7 +366,7 @@ private static int normalizarCantidad(int cantidad) {
 El modelo se verificó con \texttt{javac} y una clase de prueba temporal fuera del repositorio: normalización de cantidades negativas, recorte del nombre, sustitución de nombres vacíos, incremento y disminución de una y varias unidades, descenso por debajo de cero, límite superior ante desbordamiento, igualdad por contenido y excepciones para unidades no positivas. Todas las comprobaciones pasaron.
 
 \subsubsection{Paso 3: Persistencia local con InventarioPreferences}
-\texttt{InventarioPreferences} se ubicó en \path{app/src/main/java/com/inventario/widget/data/InventarioPreferences.java}, dentro del paquete \texttt{com.inventario.widget.data}. Declara como constantes públicas el nombre del archivo \texttt{inventario\_prefs} y las claves \texttt{producto\_nombre} y \texttt{producto\_cantidad}, de modo que la aplicación y el widget usen exactamente el mismo contrato. El constructor valida que el contexto no sea nulo y obtiene \texttt{context.getApplicationContext()} antes de abrir las preferencias en modo privado, lo que evita retener una actividad o un receptor temporal.
+\texttt{InventarioPreferences} se ubicó en \path{app/src/main/java/com/inventario/widget/data/InventarioPreferences.java}, dentro del paquete \texttt{com.inventario.\allowbreak widget.\allowbreak data}. Declara como constantes públicas el nombre del archivo \texttt{inventario\_prefs} y las claves \texttt{producto\_nombre} y \texttt{producto\_cantidad}, de modo que la aplicación y el widget usen exactamente el mismo contrato. El constructor valida que el contexto no sea nulo y obtiene \texttt{context.getApplicationContext()} antes de abrir las preferencias en modo privado, lo que evita retener una actividad o un receptor temporal.
 
 \texttt{cargarProducto()} recupera nombre y cantidad y construye un \texttt{Producto(0, nombre, cantidad)}, delegando en el modelo la normalización de nombres vacíos y cantidades negativas. \texttt{guardarProducto(Producto)} valida que el producto no sea nulo, crea una instancia normalizada y escribe ambos valores con \texttt{apply()}. Además, \texttt{guardarNombre(String)} y \texttt{guardarCantidad(int)} cargan el estado vigente, actualizan un solo campo y persisten el resultado. Los métodos \texttt{obtenerNombre()} y \texttt{obtenerCantidad()} ofrecen lecturas directas, y \texttt{incrementar()} / \texttt{disminuir()} (con sus sobrecargas de unidades) leen, transforman en el modelo, persisten y devuelven la cantidad resultante como \texttt{int}, tal como se muestra en el Listado \ref{lst:prefs}.
 
@@ -560,7 +561,7 @@ La Tabla \ref{tab:pruebas_emulador} presenta la secuencia de acciones ejecutadas
 \label{tab:pruebas_emulador}
 \begin{spacing}{1.15}
 \small
-\begin{tabular}{@{}>{\centering\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
 \toprule
 \textbf{\#} & \textbf{Acción ejecutada} & \textbf{Resultado esperado} & \textbf{Resultado observado} \\ \midrule
 1 & Agregar el widget desde el selector ``Widgets''. & Widget visible con el nombre ``Cuadernos A4'', cantidad 0 y estado ``Sin existencias''. & Cumple; vista previa 3 $\times$ 2 y widget en la pantalla de inicio. \\
@@ -663,17 +664,6 @@ Frost, B. (2013). \textit{Atomic design}. Brad Frost. \url{https://atomicdesign.
 \noindent\url{https://github.com/andrescardenase77-web/Andino_Andrade_Cardenas_Erazo_Informe-2.2-Crear-una-aplicacion-widget}
 \par
 \endgroup
-\end{spacing}
-
-\subsection{Archivos del Widget}
-\begin{spacing}{1.15}
-\noindent Los archivos que implementan el widget son:
-\begin{itemize}
-    \item \path{app/src/main/java/com/inventario/widget/InventarioWidget.java}
-    \item \texttt{app/src/main/res/layout/widget\_inventario.xml}
-    \item \texttt{app/src/main/res/xml/inventario\_widget\_info.xml}
-    \item \texttt{app/src/main/res/drawable/widget\_fondo.xml} y fondos \texttt{widget\_badge\_*}, \texttt{widget\_boton\_*}.
-\end{itemize}
 \end{spacing}
 
 \end{document}
