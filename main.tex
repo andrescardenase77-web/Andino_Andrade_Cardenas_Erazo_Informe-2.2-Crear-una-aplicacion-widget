@@ -1,0 +1,679 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[a4paper, margin=2.54cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{array}
+\setlist[itemize]{label=-, nosep, leftmargin=1.27cm}
+\setlist[enumerate]{nosep, leftmargin=1.27cm}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{listings}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do\_}
+\usepackage{fancyhdr}
+
+% -------------------------------------------------------------
+% CONFIGURACIÓN DE ENCABEZADO Y NÚMERO DE PÁGINA (APA 7)
+% -------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\rhead{\thepage}
+
+% -------------------------------------------------------------
+% CONFIGURACIÓN DE HIPERVÍNCULOS
+% -------------------------------------------------------------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+% -------------------------------------------------------------
+% CONFIGURACIÓN DE NORMAS APA 7.ª EDICIÓN
+% -------------------------------------------------------------
+\doublespacing
+\raggedbottom
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
+\emergencystretch=2em
+
+% Nivel 1: Centrado, Negrita
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries\centering}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.6em}
+
+% Nivel 2: Alineado a la izquierda, Negrita
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\raggedright}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+
+% Nivel 3: Alineado a la izquierda, Negrita Cursiva
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\itshape\raggedright}{}{0em}{}
+\titlespacing*{\subsubsection}{0pt}{0.8em}{0.3em}
+
+% Nivel 4: Negrita en su propia línea
+\titleformat{\paragraph}
+  {\normalfont\normalsize\bfseries\raggedright}{}{0em}{}
+\titlespacing*{\paragraph}{0pt}{0.6em}{0.2em}
+
+% Formato de Tablas y Figuras en APA 7
+\captionsetup[table]{
+    labelsep=newline,
+    labelfont=bf,
+    textfont=it,
+    justification=raggedright,
+    singlelinecheck=false,
+    position=top,
+    skip=4pt
+}
+
+\captionsetup[figure]{
+    labelsep=newline,
+    labelfont=bf,
+    textfont=it,
+    justification=raggedright,
+    singlelinecheck=false,
+    position=top,
+    skip=4pt
+}
+
+\renewcommand{\lstlistingname}{Listado}
+
+\newcommand{\apanota}[1]{%
+    \vspace{4pt}%
+    \begin{spacing}{1.15}%
+    \begin{minipage}{\linewidth}%
+    \raggedright{\footnotesize\textit{Nota.} #1\par}%
+    \end{minipage}%
+    \end{spacing}%
+}
+
+\lstset{
+    basicstyle=\ttfamily\footnotesize\linespread{1.05}\selectfont,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red!70!black},
+    tabsize=2,
+    showstringspaces=false,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¡}{{!`}}1 {¿}{{?`}}1 {·}{{$\cdot$}}1
+}
+
+\begin{document}
+
+% -------------------------------------------------------------
+% PORTADA INSTITUCIONAL
+% -------------------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+
+    {\Large\bfseries UNIVERSIDAD DE LAS FUERZAS ARMADAS ESPE} \\[0.4cm]
+    {\large Departamento de Ciencias de la Computación} \\[0.2cm]
+    {\large Carrera de Ingeniería de Software} \\[2cm]
+
+    {\large Asignatura: Desarrollo de Aplicaciones Móviles (NRC: 36873)} \\[0.5cm]
+    {\large Integrantes: Uriel Alejandro Andrade Hermosa, Nelson David Andino Martínez, Andrés Sebastián Cárdenas Erazo y Lenin Isaac Erazo Campos} \\[1.8cm]
+
+    {\large\bfseries Informe 2.2 Crear una aplicación con widgets: Aplicación Android nativa de Control de Inventario (Caso 6)} \\[0.4cm]
+    {\large\textit{Caso: Incrementar y disminuir existencias de un producto y mostrar la cantidad disponible}} \\[1.8cm]
+
+    \begin{spacing}{1.4}
+    \normalsize
+    Docente: Ing. Doris Karina Chicaiza Angamarca \\[0.8cm]
+    16 de diciembre de 2026
+    \end{spacing}
+
+    \vfill
+    {\normalsize Sangolquí, Ecuador} \\
+    {\normalsize 2026}
+\end{titlepage}
+
+\setcounter{page}{2}
+
+% -------------------------------------------------------------
+% TÍTULO SUPERIOR EN LA PRIMERA PÁGINA DE CONTENIDO (APA 7)
+% -------------------------------------------------------------
+\begin{center}
+    {\bfseries Informe 2.2 Crear una aplicación con widgets: Aplicación Android nativa de Control de Inventario (Caso 6)}
+\end{center}
+
+% -------------------------------------------------------------
+% INTRODUCCIÓN
+% -------------------------------------------------------------
+\section{Introducción}
+Los widgets de Android son vistas compactas que se colocan en la pantalla de inicio del dispositivo y permiten consultar o modificar información sin abrir la aplicación. Su construcción es nativa: se programan con un \texttt{AppWidgetProvider}, se dibujan con \texttt{RemoteViews}, responden a los toques mediante \texttt{PendingIntent} y se actualizan con \texttt{AppWidgetManager}. El presente proyecto implementa el Caso 6, Control de Inventario, como una aplicación Android nativa en Java y XML desarrollada en Android Studio. La aplicación permite registrar el nombre de un producto, incrementar y disminuir sus existencias, mostrar la cantidad disponible y reflejar ese estado en un widget de la pantalla de inicio.
+
+El sistema se organiza con separación de responsabilidades y Atomic Design, de modo que cada componente se ubica en un archivo independiente y se integra mediante contratos explícitos: el modelo de dominio \texttt{Producto} actúa como átomo; la persistencia \texttt{InventarioPreferences} y la construcción de \texttt{RemoteViews} como moléculas; \texttt{MainActivity} y \texttt{InventarioWidget} como organismos; y los layouts XML junto con el flujo entre la aplicación y el widget como plantillas y páginas. El estado se guarda en un único archivo de \texttt{SharedPreferences} (\texttt{inventario\_prefs}) con las claves \texttt{producto\_nombre} y \texttt{producto\_cantidad}, de modo que la pantalla principal y el widget siempre lean y escriban el mismo dato.
+
+El widget muestra el nombre del producto, la cantidad disponible y una insignia de estado (Disponible, Stock bajo o Sin existencias). Sus botones ``+'' y ``-'' modifican las existencias directamente desde la pantalla de inicio y cumplen la regla de que la cantidad nunca puede ser negativa. Al tocar el nombre del producto se abre la aplicación principal, que recarga el inventario al volver a primer plano. El proyecto compila con Gradle y se verificó en un emulador Android 17 (API 37): se agregó el widget, se probaron ambos botones, el límite inferior de cero, la sincronización en ambos sentidos y la apertura de la aplicación.
+
+% -------------------------------------------------------------
+% OBJETIVOS
+% -------------------------------------------------------------
+\section{Objetivos}
+
+\subsection{Objetivo General}
+Desarrollar una aplicación Android nativa en Java y XML que gestione las existencias de un producto mediante un widget de la pantalla de inicio, aplicando Atomic Design y los componentes \texttt{AppWidgetProvider}, \texttt{RemoteViews}, \texttt{PendingIntent}, \texttt{AppWidgetManager} y \texttt{SharedPreferences}.
+
+\subsection{Objetivos Específicos}
+\begin{enumerate}
+    \item Configurar la estructura base del proyecto Android, el manifiesto, los recursos de color, texto y tema, y la interfaz principal de la aplicación.
+    \item Implementar el modelo de dominio \texttt{Producto} con la regla de negocio de cantidad nunca negativa y las operaciones de incremento y disminución.
+    \item Implementar la capa de persistencia \texttt{InventarioPreferences} sobre \texttt{SharedPreferences} con un contrato único para la aplicación y el widget.
+    \item Implementar el widget de inventario con \texttt{InventarioWidget}, su layout \texttt{RemoteViews}, sus metadatos, los botones ``+'' y ``-'' con \texttt{PendingIntent} y la apertura de la aplicación.
+    \item Integrar la aplicación y el widget mediante las claves compartidas y la actualización con \texttt{AppWidgetManager}.
+    \item Validar en un emulador el incremento, la disminución, el límite en cero, la visualización de la cantidad y la sincronización entre la aplicación y el widget.
+\end{enumerate}
+
+% -------------------------------------------------------------
+% TRABAJOS RELACIONADOS
+% -------------------------------------------------------------
+\section{Trabajos Relacionados}
+Para fundamentar el desarrollo del widget nativo se revisó la documentación oficial de Android y bibliografía de diseño de interfaces:
+
+\begin{enumerate}
+    \item Android Developers (2024a) describe el ciclo de vida de un widget mediante \texttt{AppWidgetProvider} y el uso del manifiesto para declarar el receptor, los metadatos del proveedor y las acciones de actualización.
+    \item Android Developers (2024b) documenta \texttt{RemoteViews} como la única interfaz que puede dibujarse en otro proceso, junto con las vistas y atributos compatibles y las limitaciones de personalización del widget.
+    \item Android Developers (2024c) explica los \texttt{PendingIntent} como permisos que permiten a otro proceso ejecutar una acción en nombre de la aplicación, requisito para los botones y para abrir la actividad principal desde el widget.
+    \item Android Developers (2024d) detalla \texttt{AppWidgetManager} para obtener los identificadores de las instancias activas y actualizarlas con \texttt{updateAppWidget}.
+    \item Android Developers (2024e) documenta \texttt{SharedPreferences} como almacenamiento clave-valor local, con escritura asíncrona mediante \texttt{apply()}.
+    \item Frost (2013) propone Atomic Design para separar átomos, moléculas, organismos, plantillas y páginas, enfoque adoptado para organizar la estructura del proyecto.
+\end{enumerate}
+
+A diferencia de una aplicación que solo mantiene el estado en memoria, este proyecto centraliza el estado en \texttt{SharedPreferences} y obliga a que el widget y la actividad compartan las mismas claves, lo que permite sincronizar los cambios sin duplicar lógica de negocio. Además, el widget utiliza únicamente componentes nativos de Android, sin bibliotecas externas de widgets.
+
+% -------------------------------------------------------------
+% DESARROLLO
+% -------------------------------------------------------------
+\section{Desarrollo}
+
+\subsection{Conceptos Básicos}
+Aplicación nativa con Atomic Design. El proyecto se creó en Android Studio con Java 11 y XML, con paquete base \texttt{com.inventario.widget}. La estructura del proyecto separa la base del módulo, el manifiesto, los recursos XML, el layout de la actividad y \texttt{MainActivity.java}; el modelo de dominio en \texttt{Producto.java}; la persistencia en \texttt{InventarioPreferences.java}; y el widget en \texttt{InventarioWidget.java}, junto con su layout y sus metadatos. Cada archivo se integra con los demás mediante contratos explícitos de claves, acciones y componentes. En la Tabla \ref{tab:atomic_inventario} se resume el mapeo de Atomic Design.
+
+Widget de pantalla de inicio. El widget es un receptor declarado en \texttt{AndroidManifest.xml} que extiende \texttt{AppWidgetProvider}. El sistema invoca \texttt{onUpdate()} cuando el widget se agrega o se actualiza; el proveedor construye las \texttt{RemoteViews} con el layout \texttt{widget\_inventario}, muestra los datos del producto y registra los \texttt{PendingIntent} de sus controles. Como el widget no admite \texttt{MaterialCardView} ni \texttt{MaterialButton}, se usaron \texttt{LinearLayout} y \texttt{TextView} con fondos de tipo \textit{shape}, lo que mantiene la misma paleta y apariencia de la aplicación.
+
+Persistencia y sincronización. \texttt{InventarioPreferences} encapsula el archivo \texttt{inventario\_prefs} y las claves \texttt{producto\_nombre} y \texttt{producto\_cantidad}. La aplicación escribe el nombre y la cantidad; el widget lee el producto, aplica la operación del botón pulsado y persiste el resultado. Cuando la aplicación cambia la cantidad o el nombre, envía el broadcast \texttt{AppWidgetManager.ACTION\_APPWIDGET\_UPDATE} a todas las instancias del widget; cuando el widget cambia la cantidad, \texttt{MainActivity.onResume()} recarga el inventario. En la Tabla \ref{tab:reglas_inventario} se presenta la matriz de reglas de negocio.
+
+\begin{table}[H]
+\caption{Componentes del proyecto clasificados con Atomic Design}
+\label{tab:atomic_inventario}
+\begin{spacing}{1.15}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
+\toprule
+\textbf{Nivel} & \textbf{Componentes} & \textbf{Función en Control de Inventario} \\ \midrule
+Átomos & \texttt{Producto}, textos y botones XML & Modelo de dominio con id, nombre y cantidad; vocabulario visual reutilizable. \\
+Moléculas & \texttt{InventarioPreferences}, \texttt{RemoteViews} & Acceso a \texttt{SharedPreferences}; construcción de la interfaz del widget. \\
+Organismos & \texttt{MainActivity}, \texttt{InventarioWidget} & Pantalla principal y proveedor del widget con sus acciones. \\
+Plantillas y páginas & \texttt{activity\_main.xml}, \texttt{widget\_inventario.xml} & Composición visual de la aplicación y del widget. \\
+\bottomrule
+\end{tabular}
+\end{spacing}
+\apanota{Clasificación de los componentes del proyecto según los niveles de Atomic Design.}
+\end{table}
+
+\begin{table}[H]
+\caption{Reglas de negocio y su ubicación en el código}
+\label{tab:reglas_inventario}
+\begin{spacing}{1.15}
+\small
+\begin{tabular}{@{}>{\centering\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{8.9cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Regla de negocio} & \textbf{Dónde se implementa} \\ \midrule
+1 & La cantidad disponible nunca puede ser negativa. & \texttt{Producto.java} y \texttt{InventarioPreferences.java} \\
+2 & Las existencias se persisten en \texttt{SharedPreferences}. & \texttt{InventarioPreferences.java} \\
+3 & El widget muestra el nombre y la cantidad disponible. & \texttt{InventarioWidget.java} y \texttt{widget\_inventario.xml} \\
+4 & Los botones ``+'' y ``-'' del widget actualizan la cantidad. & \texttt{InventarioWidget.java} (\texttt{PendingIntent} y \texttt{onReceive}) \\
+5 & La aplicación sincroniza el widget al cambiar la cantidad. & \texttt{MainActivity.java} y \texttt{AppWidgetManager} \\
+6 & Al tocar el nombre en el widget se abre la aplicación. & \texttt{InventarioWidget.java} (\texttt{PendingIntent.getActivity}) \\
+\bottomrule
+\end{tabular}
+\end{spacing}
+\apanota{Reglas de negocio implementadas en el código del proyecto.}
+\end{table}
+
+\subsection{Herramientas}
+Las herramientas, bibliotecas y versiones utilizadas se resumen en la Tabla \ref{tab:herramientas_inventario}.
+
+\begin{table}[H]
+\caption{Herramientas y librerías utilizadas en Control de Inventario}
+\label{tab:herramientas_inventario}
+\begin{spacing}{1.15}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{10.0cm}@{}}
+\toprule
+\textbf{Herramienta o librería} & \textbf{Propósito dentro del proyecto} \\ \midrule
+Android Studio / Gradle 9.5.3 & Entorno de desarrollo y compilación del APK. \\
+Java 11 & Lenguaje de la aplicación y del widget (\texttt{sourceCompatibility} y \texttt{targetCompatibility}). \\
+Android SDK 37 & Compilación y objetivo (\texttt{compileSdk} y \texttt{targetSdk} 37, \texttt{minSdk} 24). \\
+AppCompat 1.6.1 & Soporte de \texttt{AppCompatActivity} en \texttt{MainActivity}. \\
+Material 1.10.0 & Tarjetas, botones y campos de texto de la interfaz principal. \\
+ConstraintLayout 2.1.4 & Layout principal de \texttt{activity\_main.xml}. \\
+Activity KTX 1.13.0 & Dependencia base del módulo de aplicación. \\
+JUnit 4.13.2 & Pruebas unitarias declaradas en el módulo \texttt{app}. \\
+Emulador Android 17 (API 37) & Instalación del APK y verificación del widget en la pantalla de inicio. \\
+\bottomrule
+\end{tabular}
+\end{spacing}
+\apanota{Configuración consolidada en \texttt{gradle/libs.versions.toml} y \texttt{app/build.gradle.kts}.}
+\end{table}
+
+\subsection{Desarrollo Paso a Paso}
+
+\subsubsection{Paso 1: Módulo base, manifiesto, recursos e interfaz principal}
+El proyecto se configuró con el nombre raíz \texttt{ControlInventario}, el paquete base \texttt{com.inventario.widget}, Java 11 y las dependencias de AppCompat, Material, ConstraintLayout y Activity KTX. En \texttt{AndroidManifest.xml} se registró \texttt{MainActivity} como actividad de inicio (acciones \texttt{MAIN} y \texttt{LAUNCHER}, ajuste \texttt{adjustResize} ante el teclado) y se dejó preparado el bloque del receptor \texttt{InventarioWidget}. En la integración, se activó ese receptor con la acción de actualización del sistema y las acciones \texttt{ACTION\_INCREMENTAR} y \texttt{ACTION\_DISMINUIR} del contrato compartido (Listado \ref{lst:manifest_receiver}).
+
+\begin{lstlisting}[caption={Registro del receptor del widget en \texttt{AndroidManifest.xml}}, label={lst:manifest_receiver}]
+<receiver
+    android:name=".InventarioWidget"
+    android:enabled="true"
+    android:exported="true">
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        <action android:name="com.inventario.widget.ACTION_INCREMENTAR" />
+        <action android:name="com.inventario.widget.ACTION_DISMINUIR" />
+    </intent-filter>
+    <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/inventario_widget_info" />
+</receiver>
+\end{lstlisting}
+
+Los recursos base se definieron en \texttt{res/values}: la paleta de \texttt{colors.xml} incluye el azul principal (\texttt{\#1565C0}), el azul oscuro (\texttt{\#0D47A1}) y los colores de estado de existencias (verde, naranja y rojo con sus fondos); \texttt{strings.xml} estandariza títulos, etiquetas, mensajes de validación y la descripción del widget; y \texttt{themes.xml} define el tema Material 3 \texttt{Theme.ControlInventario}. El layout \texttt{activity\_main.xml} usa un \texttt{ConstraintLayout} con encabezado azul y un \texttt{ScrollView} con dos tarjetas: la primera muestra el producto actual, la insignia de estado, la cantidad disponible, el número de unidades y los botones ``-'' y ``+''; la segunda contiene el campo de nombre y el botón ``Guardar nombre''. La Figura \ref{fig:app_preview} muestra el diseño de la vista principal en Android Studio.
+
+\begin{figure}[H]
+    \caption{Vista principal de Control de Inventario en el editor de diseño de Android Studio}
+    \label{fig:app_preview}
+    \centering
+    \includegraphics[width=0.62\textwidth]{imagenes/app_preview.png}
+    \apanota{Captura de \texttt{activity\_main.xml}: encabezado, tarjeta de existencias con botones y tarjeta ``Configurar producto''.}
+\end{figure}
+
+\texttt{MainActivity} gestiona la interfaz: incrementa o disminuye la cantidad impidiendo valores negativos, valida que el nombre no esté vacío antes de guardarlo, muestra la insignia ``Disponible'', ``Stock bajo'' (de 1 a 5 unidades) o ``Sin existencias'' y deshabilita el botón ``-'' cuando la cantidad es cero. Al iniciar y en \texttt{onResume()} recarga los valores de \texttt{SharedPreferences} para reflejar los cambios hechos desde el widget. Esa clase implementa la Regla \#5: después de cada cambio envía el broadcast \texttt{APPWIDGET\_UPDATE} con \texttt{EXTRA\_APPWIDGET\_IDS} al componente del widget, como se muestra en el Listado \ref{lst:sincronizar}.
+
+\begin{lstlisting}[caption={Sincronización de la aplicación hacia el widget en \texttt{MainActivity.java}}, label={lst:sincronizar}]
+private void sincronizarWidget() {
+    AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(this);
+    ComponentName widgetComponent = new ComponentName(this, WIDGET_CLASS_NAME);
+    int[] appWidgetIds = appWidgetManager.getAppWidgetIds(widgetComponent);
+
+    if (appWidgetIds == null || appWidgetIds.length == 0) {
+        return;
+    }
+
+    Intent updateIntent = new Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
+    updateIntent.setComponent(widgetComponent);
+    updateIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, appWidgetIds);
+    sendBroadcast(updateIntent);
+}
+\end{lstlisting}
+
+\subsubsection{Paso 2: Modelo de dominio Producto}
+\texttt{Producto} se ubicó en \path{app/src/main/java/com/inventario/widget/model/Producto.java}, dentro del paquete \texttt{com.inventario.widget.model}. Es la única representación del producto: guarda un identificador entero, el nombre y la cantidad disponible. Declara las constantes públicas \texttt{NOMBRE\_POR\_DEFECTO} (``Cuadernos A4'') y \texttt{CANTIDAD\_MINIMA} (0). Sus tres constructores crean el producto por defecto, un producto con nombre y cantidad cero, o un producto con todos los datos; el constructor principal normaliza el nombre y la cantidad. La clase no importa nada del SDK de Android, por lo que puede compilarse y probarse con JUnit sin emulador.
+
+La Regla \#1 se concentra en la normalización: si el nombre llega nulo o vacío se usa el nombre por defecto; si la cantidad es negativa se guarda como cero, tanto en el constructor como en \texttt{setCantidad}. \texttt{incrementar()} y \texttt{disminuir()} actúan sobre una unidad y delegan en las sobrecargas que reciben unidades; ambas rechazan valores menores o iguales a cero con \texttt{IllegalArgumentException}. La suma y la resta se calculan en \texttt{long} para evitar desbordamientos: al sumar se satura en \texttt{Integer.MAX\_VALUE} y al restar se detiene en \texttt{CANTIDAD\_MINIMA}. La clase también incluye \texttt{hayExistencias()}, \texttt{estaAgotado()}, \texttt{copiar()}, \texttt{equals()}, \texttt{hashCode()} y \texttt{toString()}. El Listado \ref{lst:producto} presenta los métodos de operación.
+
+\begin{lstlisting}[caption={Reglas de cantidad en \texttt{Producto.java}}, label={lst:producto}]
+public int incrementar(int unidades) {
+    if (unidades <= 0) {
+        throw new IllegalArgumentException(
+                "Las unidades a incrementar deben ser mayores que cero");
+    }
+    long resultado = (long) cantidad + unidades;
+    cantidad = resultado > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) resultado;
+    return cantidad;
+}
+
+public int disminuir(int unidades) {
+    if (unidades <= 0) {
+        throw new IllegalArgumentException(
+                "Las unidades a disminuir deben ser mayores que cero");
+    }
+    long resultado = (long) cantidad - unidades;
+    cantidad = resultado < CANTIDAD_MINIMA ? CANTIDAD_MINIMA : (int) resultado;
+    return cantidad;
+}
+
+private static int normalizarCantidad(int cantidad) {
+    return Math.max(CANTIDAD_MINIMA, cantidad);
+}
+\end{lstlisting}
+
+El modelo se verificó con \texttt{javac} y una clase de prueba temporal fuera del repositorio: normalización de cantidades negativas, recorte del nombre, sustitución de nombres vacíos, incremento y disminución de una y varias unidades, descenso por debajo de cero, límite superior ante desbordamiento, igualdad por contenido y excepciones para unidades no positivas. Todas las comprobaciones pasaron.
+
+\subsubsection{Paso 3: Persistencia local con InventarioPreferences}
+\texttt{InventarioPreferences} se ubicó en \path{app/src/main/java/com/inventario/widget/data/InventarioPreferences.java}, dentro del paquete \texttt{com.inventario.widget.data}. Declara como constantes públicas el nombre del archivo \texttt{inventario\_prefs} y las claves \texttt{producto\_nombre} y \texttt{producto\_cantidad}, de modo que la aplicación y el widget usen exactamente el mismo contrato. El constructor valida que el contexto no sea nulo y obtiene \texttt{context.getApplicationContext()} antes de abrir las preferencias en modo privado, lo que evita retener una actividad o un receptor temporal.
+
+\texttt{cargarProducto()} recupera nombre y cantidad y construye un \texttt{Producto(0, nombre, cantidad)}, delegando en el modelo la normalización de nombres vacíos y cantidades negativas. \texttt{guardarProducto(Producto)} valida que el producto no sea nulo, crea una instancia normalizada y escribe ambos valores con \texttt{apply()}. Además, \texttt{guardarNombre(String)} y \texttt{guardarCantidad(int)} cargan el estado vigente, actualizan un solo campo y persisten el resultado. Los métodos \texttt{obtenerNombre()} y \texttt{obtenerCantidad()} ofrecen lecturas directas, y \texttt{incrementar()} / \texttt{disminuir()} (con sus sobrecargas de unidades) leen, transforman en el modelo, persisten y devuelven la cantidad resultante como \texttt{int}, tal como se muestra en el Listado \ref{lst:prefs}.
+
+\begin{lstlisting}[caption={Carga, guardado y operaciones en \texttt{InventarioPreferences.java}}, label={lst:prefs}]
+public Producto cargarProducto() {
+    String nombre = preferences.getString(KEY_PRODUCTO_NOMBRE, Producto.NOMBRE_POR_DEFECTO);
+    int cantidad = preferences.getInt(KEY_PRODUCTO_CANTIDAD, Producto.CANTIDAD_MINIMA);
+    return new Producto(0, nombre, cantidad);
+}
+
+public Producto guardarProducto(Producto producto) {
+    if (producto == null) {
+        throw new IllegalArgumentException("El producto no puede ser nulo");
+    }
+    Producto normalizado = new Producto(0, producto.getNombre(), producto.getCantidad());
+    preferences.edit()
+            .putString(KEY_PRODUCTO_NOMBRE, normalizado.getNombre())
+            .putInt(KEY_PRODUCTO_CANTIDAD, normalizado.getCantidad())
+            .apply();
+    return normalizado;
+}
+
+public int incrementar(int unidades) {
+    Producto producto = cargarProducto();
+    producto.incrementar(unidades);
+    guardarProducto(producto);
+    return producto.getCantidad();
+}
+
+public int disminuir(int unidades) {
+    Producto producto = cargarProducto();
+    producto.disminuir(unidades);
+    guardarProducto(producto);
+    return producto.getCantidad();
+}
+\end{lstlisting}
+
+La clase se verificó con Java 11 en un entorno aislado con implementaciones simuladas de \texttt{Context} y \texttt{SharedPreferences}: carga inicial sin datos previos (nombre ``Cuadernos A4'' y cantidad 0), normalización de nombres vacíos y cantidades negativas, incremento correcto y disminución que se detiene en cero, con \texttt{IllegalArgumentException} para unidades no positivas.
+
+\subsubsection{Paso 4: Widget de inventario (InventarioWidget)}
+El widget se implementó en tres archivos y con los fondos de tipo \textit{shape} necesarios. Los metadatos \texttt{inventario\_widget\_info.xml} fijan un tamaño mínimo de 180dp $\times$ 130dp, un tamaño objetivo de 3 $\times$ 2 celdas, redimensionado horizontal y vertical, categoría \texttt{home\_screen}, diseño inicial y vista previa \texttt{widget\_inventario}, descripción tomada de \texttt{strings.xml} y \texttt{updatePeriodMillis} en 0, porque el widget solo cambia cuando el usuario pulsa un botón o la aplicación envía una actualización.
+
+El layout \texttt{widget\_inventario.xml} se construyó con vistas compatibles con \texttt{RemoteViews}: un \texttt{LinearLayout} vertical con el nombre del producto (\texttt{txtNombreWidget}), la insignia de estado (\texttt{txtEstadoWidget}), la etiqueta de cantidad, el número de existencias (\texttt{txtCantidadWidget}) y dos botones implementados como \texttt{TextView} (\texttt{btnDisminuir} y \texttt{btnIncrementar}) con fondos redondeados. La Figura \ref{fig:widget_preview} muestra la vista previa del widget en el selector del sistema.
+
+\begin{figure}[H]
+    \caption{Vista previa del widget de inventario en el selector ``Widgets''}
+    \label{fig:widget_preview}
+    \centering
+    \includegraphics[width=0.36\textwidth]{imagenes/widget_preview.png}
+    \apanota{Captura del emulador: el selector muestra la tarjeta 3 $\times$ 2 con el nombre \textit{Cuadernos A4}, la insignia \textit{Disponible}, la cantidad y los botones ``-'' y ``+''.}
+\end{figure}
+
+\texttt{InventarioWidget} extiende \texttt{AppWidgetProvider} y declara las acciones públicas \texttt{ACTION\_INCREMENTAR} y \texttt{ACTION\_DISMINUIR}, con el mismo valor que el filtro del manifiesto, además del umbral \texttt{UMBRAL\_STOCK\_BAJO = 5} que comparte con \texttt{MainActivity}. En \texttt{onUpdate()} recorre los identificadores de las instancias activas y llama a \texttt{actualizarWidget()} para cada una. Ese método carga el producto con \texttt{InventarioPreferences}, escribe el nombre y la cantidad con \texttt{setTextViewText()}, elige el texto, el color y el fondo de la insignia según la cantidad (0 unidades: ``Sin existencias''; de 1 a 5: ``Stock bajo''; más de 5: ``Disponible'') y actualiza la instancia con \texttt{manager.updateAppWidget(widgetId, views)} (Listado \ref{lst:widget_render}).
+
+\begin{lstlisting}[caption={Renderizado del widget con \texttt{RemoteViews} en \texttt{InventarioWidget.java}}, label={lst:widget_render}]
+InventarioPreferences prefs = new InventarioPreferences(context);
+Producto producto = prefs.cargarProducto();
+
+RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_inventario);
+views.setTextViewText(R.id.txtNombreWidget, producto.getNombre());
+views.setTextViewText(R.id.txtCantidadWidget, String.valueOf(producto.getCantidad()));
+
+int cantidad = producto.getCantidad();
+if (cantidad == 0) {
+    textoEstado = R.string.estado_sin_existencias;
+    colorEstado = R.color.color_stock_agotado;
+    fondoEstado = R.drawable.widget_badge_agotado;
+} else if (cantidad <= UMBRAL_STOCK_BAJO) {
+    textoEstado = R.string.estado_stock_bajo;
+    colorEstado = R.color.color_stock_bajo;
+    fondoEstado = R.drawable.widget_badge_bajo;
+} else {
+    textoEstado = R.string.estado_disponible;
+    colorEstado = R.color.color_stock_ok;
+    fondoEstado = R.drawable.widget_badge_ok;
+}
+views.setTextViewText(R.id.txtEstadoWidget, context.getString(textoEstado));
+views.setTextColor(R.id.txtEstadoWidget, ContextCompat.getColor(context, colorEstado));
+views.setInt(R.id.txtEstadoWidget, "setBackgroundResource", fondoEstado);
+
+manager.updateAppWidget(widgetId, views);
+\end{lstlisting}
+
+Los botones ``+'' y ``-'' se asocian a un \texttt{PendingIntent.getBroadcast()} explícito hacia el propio receptor, con la acción correspondiente, el extra \texttt{EXTRA\_APPWIDGET\_IDS} y códigos de solicitud distintos por botón e instancia (\texttt{widgetId * 10 + 1} y \texttt{widgetId * 10 + 2}); las banderas son \texttt{FLAG\_UPDATE\_CURRENT | FLAG\_IMMUTABLE}, requeridas desde Android 12. En \texttt{onReceive()} se procesan solo las dos acciones propias: se llama a \texttt{prefs.incrementar()} o \texttt{prefs.disminuir()} (que aplican las Reglas \#1 y \#2 a través de \texttt{Producto} y \texttt{InventarioPreferences}) y después se refrescan todas las instancias usando los identificadores del extra o, si no llegan, \texttt{AppWidgetManager.getAppWidgetIds} con un \texttt{ComponentName} (Listado \ref{lst:widget_receive}). El nombre del producto se asocia con un \texttt{PendingIntent.getActivity()} hacia \texttt{MainActivity} (Regla \#6), de modo que un toque abre la aplicación.
+
+\begin{lstlisting}[caption={Botones con \texttt{PendingIntent} y procesamiento en \texttt{onReceive} de \texttt{InventarioWidget.java}}, label={lst:widget_receive}]
+Intent incIntent = new Intent(context, InventarioWidget.class);
+incIntent.setAction(ACTION_INCREMENTAR);
+incIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, new int[]{widgetId});
+PendingIntent incPending = PendingIntent.getBroadcast(
+        context,
+        widgetId * 10 + 1,
+        incIntent,
+        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+views.setOnClickPendingIntent(R.id.btnIncrementar, incPending);
+// El boton disminuir usa ACTION_DISMINUIR y el codigo widgetId * 10 + 2.
+
+@Override
+public void onReceive(Context context, Intent intent) {
+    super.onReceive(context, intent);
+    if (intent == null) {
+        return;
+    }
+    String action = intent.getAction();
+    boolean esIncrementar = ACTION_INCREMENTAR.equals(action);
+    boolean esDisminuir = ACTION_DISMINUIR.equals(action);
+    if (!esIncrementar && !esDisminuir) {
+        return;
+    }
+
+    InventarioPreferences prefs = new InventarioPreferences(context);
+    if (esIncrementar) {
+        prefs.incrementar();
+    } else {
+        prefs.disminuir();
+    }
+
+    AppWidgetManager manager = AppWidgetManager.getInstance(context);
+    int[] ids = intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS);
+    if (ids == null || ids.length == 0) {
+        ComponentName componente = new ComponentName(context, InventarioWidget.class);
+        ids = manager.getAppWidgetIds(componente);
+    }
+    for (int widgetId : ids) {
+        actualizarWidget(context, manager, widgetId);
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Paso 5: Integración, compilación y verificación}
+La integración se realizó a partir de los contratos compartidos: se agregaron los archivos del widget y sus fondos, y se activó el receptor del manifiesto que estaba pendiente. No fue necesario modificar las clases Java existentes de la aplicación. La aplicación y el widget comparten el contrato de \texttt{SharedPreferences}. \texttt{MainActivity} conserva el acceso directo a las mismas claves y llama a \texttt{sincronizarWidget()} tras cada cambio; el widget usa \texttt{InventarioPreferences} y \texttt{Producto}. Gracias a ese contrato común, el widget refleja los cambios hechos en la aplicación y la aplicación recarga el estado en \texttt{onResume()} cuando se abre desde el widget.
+
+Se verificó la compilación con \texttt{./gradlew assembleDebug}, con resultado \texttt{BUILD SUCCESSFUL} (33 tareas ejecutadas), y se instaló el APK \texttt{app-debug.apk} en un emulador con Android 17 (API 37) mediante \texttt{adb install -r}. Las pruebas funcionales y sus resultados se describen en la sección de Pruebas.
+
+\subsection{Dificultades Encontradas}
+Durante el desarrollo y la integración del widget se resolvieron las incidencias técnicas de la Tabla \ref{tab:dificultades_inventario}.
+
+\begin{table}[H]
+\caption{Dificultades técnicas identificadas y soluciones aplicadas}
+\label{tab:dificultades_inventario}
+\begin{spacing}{1.15}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5.9cm}@{}}
+\toprule
+\textbf{Dificultad} & \textbf{Causa técnica} & \textbf{Solución aplicada} \\ \midrule
+Receptor del widget inactivo & El bloque \texttt{<receiver>} del manifiesto estaba comentado como pendiente, a la espera de los archivos del widget. & Se activó el receptor con la acción de actualización, las dos acciones del contrato y los metadatos del proveedor. \\
+Vistas no admitidas en widgets & \texttt{RemoteViews} no soporta \texttt{MaterialCardView} ni \texttt{MaterialButton}. & Se usó \texttt{LinearLayout} y \texttt{TextView} con fondos \textit{shape} y la paleta de colores del proyecto. \\
+Widget sin actualizaciones periódicas & \texttt{updatePeriodMillis} en 0 evita despertares innecesarios. & Se actualizan las instancias al pulsar un botón, al agregar el widget y con el broadcast \texttt{APPWIDGET\_UPDATE} de la aplicación. \\
+Colisión de \texttt{PendingIntent} entre instancias & Varios widgets y dos botones comparten receptor y acción. & Se usaron códigos de solicitud \texttt{widgetId * 10 + 1} y \texttt{widgetId * 10 + 2} y banderas \texttt{UPDATE\_CURRENT} e \texttt{IMMUTABLE}. \\
+Cantidad negativa desde el widget & Un toque repetido de ``-'' con existencias en cero intentaría restar de nuevo. & \texttt{InventarioPreferences} y \texttt{Producto} normalizan a 0; se comprobó que un toque adicional mantiene el valor en 0. \\
+Sincronización al volver a la aplicación & El widget cambia el archivo de preferencias mientras \texttt{MainActivity} está en segundo plano. & \texttt{MainActivity.onResume()} vuelve a cargar el inventario; se comprobó que al tocar el nombre del widget la app muestra la misma cantidad. \\
+\bottomrule
+\end{tabular}
+\end{spacing}
+\apanota{Incidencias resueltas durante el desarrollo del widget y su integración con la aplicación.}
+\end{table}
+
+% -------------------------------------------------------------
+% PRUEBAS
+% -------------------------------------------------------------
+\section{Pruebas}
+
+\subsection{Matriz de Requisitos Funcionales}
+La Tabla \ref{tab:matriz_pruebas_inventario} resume la verificación de los requisitos del caso y la evidencia que los respalda.
+
+\begin{table}[H]
+\caption{Matriz de cumplimiento de los requisitos funcionales de Control de Inventario}
+\label{tab:matriz_pruebas_inventario}
+\begin{spacing}{1.15}
+\small
+\begin{tabular}{@{}>{\centering\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Requisito funcional} & \textbf{Mecanismo verificado en código} & \textbf{Evidencia} \\ \midrule
+RF1 & Incrementar existencias & Botón ``+'' en \texttt{MainActivity} y en el widget; \texttt{InventarioWidget.onReceive} llama a \texttt{InventarioPreferences.incrementar()}. & Tabla \ref{tab:pruebas_emulador} \\
+RF2 & Disminuir existencias & Botón ``-'' en la aplicación y en el widget; \texttt{Producto.disminuir} se detiene en 0 y la interfaz deshabilita ``-'' en cero. & Tabla \ref{tab:pruebas_emulador} \\
+RF3 & Mostrar la cantidad disponible & \texttt{tv\_cantidad\_disponible} en la aplicación y \texttt{txtCantidadWidget} con \texttt{RemoteViews} en el widget. & Figuras \ref{fig:app_main} y \ref{fig:widget_home} \\
+RF4 & Reflejar la cantidad en el widget de la pantalla de inicio & Widget 3 $\times$ 2 agregado a la pantalla de inicio; sincronización con \texttt{AppWidgetManager} y broadcast \texttt{APPWIDGET\_UPDATE}. & Figuras \ref{fig:widget_preview} y \ref{fig:widget_home} \\
+\bottomrule
+\end{tabular}
+\end{spacing}
+\apanota{Cobertura de los cuatro requerimientos del Caso 6.}
+\end{table}
+
+\subsection{Compilación y Despliegue}
+Una vez integrados los archivos del widget se ejecutó \texttt{./gradlew assembleDebug}. El proceso concluyó sin errores con el mensaje \texttt{BUILD SUCCESSFUL in 1m 24s} y 33 tareas ejecutadas, y generó el paquete \texttt{app/build/outputs/apk/debug/app-debug.apk}. El APK se instaló con \texttt{adb install -r} en un emulador con Android 17 (API 37, resolución 1080 $\times$ 2400). El widget se agregó a la pantalla de inicio desde el selector ``Widgets'' del lanzador, donde aparece con su vista previa de 3 $\times$ 2 (Figura \ref{fig:widget_preview}).
+
+\subsection{Validación Funcional en el Emulador}
+La Tabla \ref{tab:pruebas_emulador} presenta la secuencia de acciones ejecutadas sobre el widget y la aplicación, junto con el resultado observado en el emulador.
+
+\begin{table}[H]
+\caption{Pruebas funcionales del widget y de la sincronización en el emulador}
+\label{tab:pruebas_emulador}
+\begin{spacing}{1.15}
+\small
+\begin{tabular}{@{}>{\centering\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Acción ejecutada} & \textbf{Resultado esperado} & \textbf{Resultado observado} \\ \midrule
+1 & Agregar el widget desde el selector ``Widgets''. & Widget visible con el nombre ``Cuadernos A4'', cantidad 0 y estado ``Sin existencias''. & Cumple; vista previa 3 $\times$ 2 y widget en la pantalla de inicio. \\
+2 & Tocar ``+'' dos veces desde 0. & Cantidad 2 e insignia ``Stock bajo'' (umbral de 5). & Cumple; cantidad 2 y estado ``Stock bajo''. \\
+3 & Tocar ``-'' hasta 0 y una vez más. & Cantidad 0, estado ``Sin existencias'' y sin valores negativos. & Cumple; se mantiene en 0 tras el toque adicional. \\
+4 & Tocar ``+'' hasta 8. & Cantidad 8 e insignia ``Disponible''. & Cumple; cantidad 8 y estado ``Disponible'' (Figura \ref{fig:widget_home}). \\
+5 & Tocar el nombre del producto en el widget. & Se abre \texttt{MainActivity} mostrando 8 unidades. & Cumple; la actividad muestra ``Cuadernos A4'', 8 y ``Disponible''. \\
+6 & Tocar ``+'' en la aplicación (8 a 9) y volver a la pantalla de inicio. & El widget muestra 9 unidades. & Cumple; el widget se actualizó a 9 e insignia ``Disponible''. \\
+\bottomrule
+\end{tabular}
+\end{spacing}
+\apanota{Resultados obtenidos en el emulador Android 17 (API 37) con el APK de depuración.}
+\end{table}
+
+La Figura \ref{fig:app_main} muestra la aplicación en ejecución cuando la cantidad es 8, y la Figura \ref{fig:widget_home} muestra el widget en la pantalla de inicio con el mismo valor, lo que evidencia el uso compartido de \texttt{SharedPreferences}.
+
+\begin{figure}[H]
+    \caption{Pantalla principal de Control de Inventario en ejecución}
+    \label{fig:app_main}
+    \centering
+    \includegraphics[width=0.25\textwidth]{imagenes/app_main.png}
+    \apanota{Captura de la aplicación: producto \textit{Cuadernos A4}, insignia \textit{Disponible}, cantidad 8, botones ``-'' y ``+'' y tarjeta ``Configurar producto''.}
+\end{figure}
+
+\begin{figure}[H]
+    \caption{Widget de Control de Inventario en la pantalla de inicio}
+    \label{fig:widget_home}
+    \centering
+    \includegraphics[width=0.45\textwidth]{imagenes/widget_home.png}
+    \apanota{Captura del emulador: el widget muestra \textit{Cuadernos A4}, la insignia \textit{Disponible}, la cantidad 8 y los botones ``-'' y ``+''.}
+\end{figure}
+
+% -------------------------------------------------------------
+% CONCLUSIONES
+% -------------------------------------------------------------
+\section{Conclusiones}
+\begin{spacing}{1.4}
+\begin{enumerate}
+    \item El widget nativo de Android cumplió los cuatro requisitos del Caso 6: incrementar y disminuir existencias, mostrar la cantidad disponible y reflejar el estado en la pantalla de inicio, utilizando \texttt{AppWidgetProvider}, \texttt{RemoteViews}, \texttt{PendingIntent}, \texttt{AppWidgetManager} y \texttt{SharedPreferences}.
+    \item La separación de responsabilidades con Atomic Design permitió dividir el sistema en archivos independientes sin conflictos: el modelo \texttt{Producto}, la persistencia \texttt{InventarioPreferences}, la pantalla \texttt{MainActivity} y el widget \texttt{InventarioWidget} se integraron mediante contratos explícitos de claves, acciones y componentes.
+    \item Centralizar la regla de cantidad nunca negativa en \texttt{Producto} y \texttt{InventarioPreferences} garantizó que el límite se cumpla tanto en la aplicación como en el widget, incluso ante toques repetidos del botón ``-''.
+    \item El uso de \texttt{TextView} con fondos \textit{shape} permitió que el widget mantenga la apariencia de la aplicación pese a las limitaciones de vistas de \texttt{RemoteViews}, y los códigos de solicitud por instancia evitaron colisiones entre varios widgets y botones.
+    \item La verificación en el emulador Android 17 confirmó la compilación sin errores, la visualización del widget en la pantalla de inicio, la apertura de la aplicación desde el widget y la sincronización de la cantidad en ambos sentidos.
+\end{enumerate}
+\end{spacing}
+
+% -------------------------------------------------------------
+% RECOMENDACIONES
+% -------------------------------------------------------------
+\section{Recomendaciones}
+\begin{spacing}{1.4}
+\begin{enumerate}
+    \item Repetir las pruebas en un dispositivo físico Android para verificar el comportamiento del widget en distintos lanzadores y tamaños de pantalla, incluidos los procesos que el sistema suspende en segundo plano.
+    \item Completar en una futura refactorización el reemplazo del acceso directo a \texttt{SharedPreferences} en \texttt{MainActivity} por \texttt{InventarioPreferences} y \texttt{Producto}, para que la actividad use las mismas clases de dominio y persistencia que el widget.
+    \item Mantener las dos acciones del contrato (\texttt{ACTION\_INCREMENTAR} y \texttt{ACTION\_DISMINUIR}) sincronizadas entre el manifiesto y \texttt{InventarioWidget} si se agregan nuevas operaciones al widget.
+    \item Probar el widget con dos instancias colocadas al mismo tiempo en la pantalla de inicio para confirmar que los códigos de solicitud y los identificadores de actualización siguen siendo independientes.
+    \item Conservar las versiones de Gradle y de la librería Material indicadas en \texttt{gradle/libs.versions.toml} para asegurar compilaciones reproducibles en los distintos entornos de desarrollo.
+\end{enumerate}
+\end{spacing}
+
+\newpage
+
+% -------------------------------------------------------------
+% REFERENCIAS (Normas APA 7.ª edición)
+% -------------------------------------------------------------
+\section{Referencias}
+\begingroup
+\singlespacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4cm}
+\everypar{\hangindent=1.27cm \hangafter=1}
+\raggedright
+
+Android Developers. (2024a). \textit{App widgets overview; Create a simple widget}. Google. \url{https://developer.android.com/develop/ui/views/appwidgets/overview}
+
+Android Developers. (2024b). \textit{RemoteViews}. Google. \url{https://developer.android.com/reference/android/widget/RemoteViews}
+
+Android Developers. (2024c). \textit{PendingIntent}. Google. \url{https://developer.android.com/reference/android/app/PendingIntent}
+
+Android Developers. (2024d). \textit{AppWidgetManager}. Google. \url{https://developer.android.com/reference/android/appwidget/AppWidgetManager}
+
+Android Developers. (2024e). \textit{Save simple data with SharedPreferences}. Google. \url{https://developer.android.com/training/data-storage/shared-preferences}
+
+Frost, B. (2013). \textit{Atomic design}. Brad Frost. \url{https://atomicdesign.bradfrost.com}
+
+\newpage
+
+% -------------------------------------------------------------
+% APÉNDICE
+% -------------------------------------------------------------
+\section{Apéndice}
+
+\subsection{Repositorio del Proyecto}
+\begin{spacing}{1.15}
+\noindent Enlace al repositorio colaborativo del proyecto en GitHub:
+
+\vspace{0.2cm}
+\begingroup
+\raggedright
+\noindent\url{https://github.com/andrescardenase77-web/Andino_Andrade_Cardenas_Erazo_Informe-2.2-Crear-una-aplicacion-widget}
+\par
+\endgroup
+\end{spacing}
+
+\subsection{Archivos del Widget}
+\begin{spacing}{1.15}
+\noindent Los archivos que implementan el widget son:
+\begin{itemize}
+    \item \path{app/src/main/java/com/inventario/widget/InventarioWidget.java}
+    \item \texttt{app/src/main/res/layout/widget\_inventario.xml}
+    \item \texttt{app/src/main/res/xml/inventario\_widget\_info.xml}
+    \item \texttt{app/src/main/res/drawable/widget\_fondo.xml} y fondos \texttt{widget\_badge\_*}, \texttt{widget\_boton\_*}.
+\end{itemize}
+\end{spacing}
+
+\end{document}

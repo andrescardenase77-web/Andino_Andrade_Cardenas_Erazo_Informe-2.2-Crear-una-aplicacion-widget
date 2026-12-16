@@ -21,9 +21,6 @@
             </intent-filter>
         </activity>
 
-        <!--
-            TODO [Uriel]: Descomentar este bloque cuando se agreguen
-            InventarioWidget.java y res/xml/inventario_widget_info.xml.
         <receiver
             android:name=".InventarioWidget"
             android:enabled="true"
@@ -37,7 +34,6 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/inventario_widget_info" />
         </receiver>
-        -->
 
     </application>
 
